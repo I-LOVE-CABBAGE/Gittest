@@ -1,0 +1,9 @@
+body{
+    font-family:"malgun gothic";
+    max-width:800px;
+    margin:0 auto;
+    padding:2rem;
+}
+h1{
+    color:#2563eb;
+}
