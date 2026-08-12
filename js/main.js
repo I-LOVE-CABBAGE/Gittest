@@ -11,4 +11,5 @@ toggleBtn.addEventListener("click", (e) => {
 const validation=function(){
     const nameInput=document.querySelector("#name");
     const emailInput=document.querySelector("#email");
+    const passwoerdInput=document.querySelector("#password");
 }
