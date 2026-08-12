@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>로그인 페이지</title>
 </head>
+
 <body>
     <form action="form">
         <label for="id">ID:</label>
@@ -16,8 +18,12 @@
         <button type="submit">로그인</button>
         <button type="reset">취소</button>
     </form>
+    <button type="button">회원가입</button>
+    <button type="button">비번찾기</button>
+    <button type="button">아이디찾기</button>
+
     <script>
-        document.querySelector('form').addEventListener('submit', function(event) {
+        document.querySelector('form').addEventListener('submit', function (event) {
             event.preventDefault();
             const userId = document.getElementById('id').value;
             const password = document.getElementById('password').value;
@@ -29,27 +35,28 @@
                 },
                 body: JSON.stringify({ userId, password })
             })
-            .then(response => response.json())
-            .then(data => {
-                if (data.token) {
-                    console.log('Token:', data.token);
-                } else {
-                    console.error('Login failed:', data);
-                }
-            })
-            .catch(error => console.error('Error:', error));
+                .then(response => response.json())
+                .then(data => {
+                    if (data.token) {
+                        console.log('Token:', data.token);
+                    } else {
+                        console.error('Login failed:', data);
+                    }
+                })
+                .catch(error => console.error('Error:', error));
         });
     </script>
     <script src="./js/main.js"></script>
 </body>
+
 </html>
 <end-point>
 
 
-    end-point와 연결 
-    http://taecherdev09.kro.kr:10002/springboot/auth/login.do/POST 
-    파라미터 userId, password application/json방식으로 보낼거야 
-    인증 테스트:admin /12345결과 token값을 출력 
+    end-point와 연결
+    http://taecherdev09.kro.kr:10002/springboot/auth/login.do/POST
+    파라미터 userId, password application/json방식으로 보낼거야
+    인증 테스트:admin /12345결과 token값을 출력
 
 
 </end-point>
